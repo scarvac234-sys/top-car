@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Top Car | كابتن مهاب الكردي</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #050505;
+            --accent: #00d4ff;
+            --neon-glow: 0 0 15px rgba(0, 212, 255, 0.6);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--primary);
+            color: #fff;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Cinematic Background */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(circle at center, #0a1a20 0%, #050505 100%);
+        }
+
+        .content-overlay {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glassmorphism Refined */
+        .premium-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .premium-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .neon-btn {
+            background: linear-gradient(45deg, #00d4ff, #0055ff);
+            box-shadow: var(--neon-glow);
+            transition: 0.3s;
+        }
+
+        .neon-btn:active { transform: scale(0.95); }
+
+        /* Bottom App Bar */
+        .app-nav {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 450px;
+            height: 70px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(25px);
+            border-radius: 35px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-link {
+            color: #666;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            transition: 0.3s;
+        }
+
+        .nav-link.active { color: var(--accent); text-shadow: var(--neon-glow); }
+
+        /* Smooth Scroll & Animations */
+        .reveal { opacity: 0; transform: translateY(40px); }
+
+        /* Custom Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-line {
+            width: 200px;
+            height: 2px;
+            background: #111;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-line::after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <i class="fas fa-steering-wheel fa-spin text-4xl text-[#00d4ff]"></i>
+        <h1 class="mt-4 font-bold tracking-widest text-white">TOP CAR</h1>
+        <div class="loading-line"></div>
+    </div>
+
+    <!-- 3D Scene Container -->
+    <div id="canvas-container"></div>
+
+    <div class="content-overlay">
+        <!-- Header -->
+        <header class="p-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 premium-card flex items-center justify-center border-[#00d4ff]/30">
+                    <i class="fas fa-car-side text-[#00d4ff] text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black italic tracking-tighter">TOP CAR</h1>
+                    <p class="text-[9px] text-[#00d4ff] uppercase tracking-[0.2em]">Captain Mohab El-Kurdi</p>
+                </div>
+            </div>
+            <a href="tel:01063454966" class="w-10 h-10 rounded-full premium-card flex items-center justify-center">
+                <i class="fas fa-phone-alt text-sm text-white"></i>
+            </a>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="min-h-[85vh] px-6 flex flex-col justify-center">
+            <div class="reveal">
+                <span class="text-[#00d4ff] font-bold text-sm tracking-widest mb-2 block">VIP TRANSPORTATION</span>
+                <h2 class="text-5xl font-black leading-tight mb-6">
+                    قيادة <span class="text-transparent bg-clip-text bg-gradient-to-l from-[#00d4ff] to-blue-600">باحترافية</span><br>
+                    أمان بلا حدود
+                </h2>
+                <p class="text-gray-400 text-lg mb-10 max-w-md">
+                    اختبر الرفاهية في كل مشوار. تعليم قيادة، خدمات مطار، ورحلات خاصة في جميع أنحاء مصر.
+                </p>
+                
+                <div class="flex flex-col gap-4">
+                    <a href="#booking" class="neon-btn text-black font-black py-5 rounded-2xl text-center text-lg">
+                        احجز رحلتك الآن
+                    </a>
+                    <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="premium-card py-5 font-bold">
+                        استكشف خدماتنا
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="px-6 py-20">
+            <h3 class="text-2xl font-black mb-10 text-center">خدماتنا <span class="text-[#00d4ff]">الممتازة</span></h3>
+            
+            <div class="grid gap-6">
+                <div class="premium-card p-8 relative overflow-hidden group">
+                    <div class="text-[#00d4ff] text-4xl mb-6"><i class="fas fa-graduation-cap"></i></div>
+                    <h4 class="text-xl font-bold mb-3">تعليم القيادة</h4>
+                    <p class="text-gray-500 leading-relaxed">كابتن مهاب الكردي معك خطوة بخطوة لإتقان القيادة في أصعب الطرق.</p>
+                </div>
+
+                <div class="premium-card p-8 border-r-4 border-r-[#00d4ff]">
+                    <div class="text-[#00d4ff] text-4xl mb-6"><i class="fas fa-plane-arrival"></i></div>
+                    <h4 class="text-xl font-bold mb-3">VIP Airport Service</h4>
+                    <p class="text-gray-500 leading-relaxed">تغطية كاملة لجميع مطارات مصر بسيارات حديثة مريحة.</p>
+                </div>
+
+                <div class="premium-card p-8">
+                    <div class="text-[#00d4ff] text-4xl mb-6"><i class="fas fa-route"></i></div>
+                    <h4 class="text-xl font-bold mb-3">مشاوير المحافظات</h4>
+                    <p class="text-gray-500 leading-relaxed">سفر آمن وسريع بين المدن المصرية بأعلى معايير الأمان.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section id="booking" class="px-6 py-20 pb-40">
+            <div class="premium-card p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-black">اطلب سيارتك</h3>
+                    <p class="text-gray-500 text-sm mt-2">سنتواصل معك فوراً لتأكيد الموعد</p>
+                </div>
+                
+                <form id="topCarForm" class="space-y-5">
+                    <input type="text" id="name" placeholder="الاسم الكريم" required class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#00d4ff] transition">
+                    
+                    <select id="service" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#00d4ff] transition">
+                        <option class="bg-[#050505]">تعليم قيادة</option>
+                        <option class="bg-[#050505]">مشوار خاص</option>
+                        <option class="bg-[#050505]">توصيل مطار</option>
+                        <option class="bg-[#050505]">سفر محافظات</option>
+                    </select>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" id="from" placeholder="نقطة الانطلاق" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#00d4ff]">
+                        <input type="text" id="to" placeholder="الوجهة" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#00d4ff]">
+                    </div>
+
+                    <button type="submit" class="w-full neon-btn py-5 rounded-xl text-black font-black flex items-center justify-center gap-3">
+                        إرسال الطلب عبر واتساب <i class="fab fa-whatsapp text-2xl"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="app-nav">
+        <a href="#" class="nav-link active">
+            <i class="fas fa-home-lg-alt text-xl mb-1"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#services" class="nav-link">
+            <i class="fas fa-th-large text-xl mb-1"></i>
+            <span>الخدمات</span>
+        </a>
+        <a href="#booking" class="nav-link">
+            <i class="fas fa-calendar-check text-xl mb-1"></i>
+            <span>حجز</span>
+        </a>
+        <a href="https://wa.me/201063454966" class="nav-link">
+            <i class="fab fa-whatsapp text-xl mb-1"></i>
+            <span>محادثة</span>
+        </a>
+    </nav>
+
+    <script>
+        // --- 3D HIGH-END ANIMATION (AUTO-TUNNEL) ---
+        let scene, camera, renderer, tunnel;
+
+        function init3D() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            // Create Light Streaks Tunnel
+            const geometry = new THREE.CylinderGeometry(5, 5, 100, 32, 1, true);
+            const material = new THREE.MeshBasicMaterial({
+                color: 0x00d4ff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.15,
+                side: THREE.BackSide
+            });
+            tunnel = new THREE.Mesh(geometry, material);
+            tunnel.rotation.x = Math.PI / 2;
+            scene.add(tunnel);
+
+            // Particles (Speed Stars)
+            const pGeo = new THREE.BufferGeometry();
+            const pCount = 1000;
+            const posArr = new Float32Array(pCount * 3);
+            for(let i=0; i<pCount*3; i++) { posArr[i] = (Math.random() - 0.5) * 100; }
+            pGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+            const pMat = new THREE.PointsMaterial({ size: 0.05, color: 0x00d4ff, transparent: true });
+            const particles = new THREE.Points(pGeo, pMat);
+            scene.add(particles);
+
+            camera.position.z = 5;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                tunnel.rotation.y += 0.005;
+                tunnel.position.z += 0.2; // Move tunnel to create speed effect
+                if (tunnel.position.z > 50) tunnel.position.z = 0;
+                
+                particles.rotation.z += 0.001;
+                particles.position.z += 0.5;
+                if (particles.position.z > 50) particles.position.z = 0;
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        // --- UI Logic ---
+        window.addEventListener('load', () => {
+            init3D();
+            gsap.to("#loader", { opacity: 0, duration: 0.8, onComplete: () => {
+                document.getElementById('loader').remove();
+                initScrollAnimations();
+            }});
+        });
+
+        function initScrollAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.utils.toArray('.reveal').forEach(el => {
+                gsap.to(el, {
+                    scrollTrigger: { trigger: el, start: "top 85%" },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: "expo.out"
+                });
+            });
+        }
+
+        // WhatsApp Link Generator
+        document.getElementById('topCarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const from = document.getElementById('from').value;
+            const to = document.getElementById('to').value;
+            
+            const message = `طلب حجز جديد من تطبيق Top Car:%0A- الاسم: ${name}%0A- الخدمة: ${service}%0A- من: ${from}%0A- إلى: ${to}`;
+            window.open(`https://wa.me/201063454966?text=${message}`, '_blank');
+        });
+
+        // Resize Handling
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
